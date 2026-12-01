@@ -1,0 +1,22 @@
+# Secretos: nunca subir ficheros .env reales
+.env
+**/.env
+
+# Node
+node_modules/
+
+# Java / Maven
+target/
+
+# Angular
+.angular/cache/
+dist/
+
+# Editor
+.vscode/
+.idea/
+
+# Ficheros sueltos que no van al repo (memoria PDF y capturas en la raíz)
+/Proyecto_web.pdf
+/InicioApp.png
+/SpringBoot.png
