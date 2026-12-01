@@ -1,6 +1,6 @@
 # Marketplace — Gestión de artículos, proveedores y ofertas
 
-[![CI](https://github.com/mario98721/Marketplace-web/actions/workflows/ci.yml/badge.svg)](https://github.com/mario98721/Marketplace-web/actions/workflows/ci.yml)
+[![CI](https://github.com/n0hupsec/Marketplace-web/actions/workflows/ci.yml/badge.svg)](https://github.com/n0hupsec/Marketplace-web/actions/workflows/ci.yml)
 
 Aplicación web full-stack de gestión comercial centrada en relacionar **artículos**,
 **proveedores** y **ofertas**: se dan de alta artículos y proveedores y, a partir de
