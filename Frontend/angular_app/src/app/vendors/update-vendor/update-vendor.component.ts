@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { VendorsService } from 'src/app/services/vendors.service';
 
 @Component({
-  selector: 'app-update-vendor',
-  templateUrl: './update-vendor.component.html',
-  styleUrls: ['./update-vendor.component.scss']
+    selector: 'app-update-vendor',
+    templateUrl: './update-vendor.component.html',
+    styleUrls: ['./update-vendor.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class UpdateVendorComponent implements OnInit {
 

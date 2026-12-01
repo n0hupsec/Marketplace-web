@@ -1,11 +1,13 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { map } from 'rxjs';
 
 @Component({
-  selector: 'app-pantalla404',
-  templateUrl: './pantalla404.component.html',
-  styleUrls: ['./pantalla404.component.scss']
+    selector: 'app-pantalla404',
+    templateUrl: './pantalla404.component.html',
+    styleUrls: ['./pantalla404.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class Pantalla404Component implements OnInit {
 

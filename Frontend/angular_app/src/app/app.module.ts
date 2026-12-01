@@ -7,7 +7,7 @@ import { HomeComponent } from './home/home.component';
 import { ArticlesDashboardComponent } from './articles/articles-dashboard/articles-dashboard.component';
 import { HeaderNavComponent } from './header-nav/header-nav.component';
 import { SideNavComponent } from './side-nav/side-nav.component';
-import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CreateArticleComponent } from './articles/create-article/create-article.component';
 import { SpinnerComponent } from './spinner/spinner.component';
@@ -29,44 +29,38 @@ import { InterceptorService } from './services/interceptor.service';
 import { SessionComponent } from './session/session.component';
 
 
-@NgModule({
-  declarations: [
-    AppComponent,
-    HomeComponent,
-    ArticlesDashboardComponent,
-    HeaderNavComponent,
-    SideNavComponent,
-    CreateArticleComponent,
-    SpinnerComponent,
-    UpdateArticleComponent,
-    ArticleFormComponent,
-    ToastComponent,
-    VendorsDashboardComponent,
-    VendorFormComponent,
-    CreateVendorComponent,
-    UpdateVendorComponent,
-    OffersDashboardComponent,
-    Pantalla404Component,
-    CreateOfferComponent,
-    OfferFormComponent,
-    SignupComponent,
-    LoginComponent,
-    PricesPipe,
-    SessionComponent
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    HttpClientModule,
-    ReactiveFormsModule
-  ],
-  providers: [
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: InterceptorService,
-      multi: true
-    }
-  ],
-  bootstrap: [AppComponent]
-})
+@NgModule({ declarations: [
+        AppComponent,
+        HomeComponent,
+        ArticlesDashboardComponent,
+        HeaderNavComponent,
+        SideNavComponent,
+        CreateArticleComponent,
+        SpinnerComponent,
+        UpdateArticleComponent,
+        ArticleFormComponent,
+        ToastComponent,
+        VendorsDashboardComponent,
+        VendorFormComponent,
+        CreateVendorComponent,
+        UpdateVendorComponent,
+        OffersDashboardComponent,
+        Pantalla404Component,
+        CreateOfferComponent,
+        OfferFormComponent,
+        SignupComponent,
+        LoginComponent,
+        PricesPipe,
+        SessionComponent
+    ],
+    bootstrap: [AppComponent], imports: [BrowserModule,
+        AppRoutingModule,
+        ReactiveFormsModule], providers: [
+        {
+            provide: HTTP_INTERCEPTORS,
+            useClass: InterceptorService,
+            multi: true
+        },
+        provideHttpClient(withXhr(), withInterceptorsFromDi())
+    ] })
 export class AppModule { }

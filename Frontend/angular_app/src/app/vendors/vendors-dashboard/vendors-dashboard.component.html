@@ -1,104 +1,114 @@
 <div class="container">
-    <div class="breadcrumbs">
-        <p>
-            <span routerLink="/home">Inicio > </span>
-            <span class="active">Proveedores</span>
-        </p>
-        <button class="outline" routerLink="/create-vendor">Nuevo</button>
-    </div>
-    <div class="card">
-        <table>
-            <tr>
-                <th>CIF</th>
-                <th>Nombre</th>
-                <th>Localidad</th>
-                <th></th>
-            </tr>
-            <ng-container *ngIf="!isLoading">
-                <tr *ngFor="let vendor of vendors; let i = index">
-                    <td>{{vendor.cif}}</td>
-                    <td>{{vendor.nombre}}</td>
-                    <td>{{vendor.localidad}}</td>
-                    <td class="icons">
-                        <span (click)="showVendor(i)">
-                            <img src="/assets/icons_app-main/eye.svg" alt="">
-                        </span>
-                        <span class="m-l" routerLink="/update-vendor/{{vendor.id}}">
-                            <img src="/assets/icons_app-main/edit.svg" alt="">
-                        </span>
-                        <span class="m-l" (click)="setVendorDeleteId(vendor.id)">
-                            <img src="/assets/icons_app-main/trash.svg" alt="">
-                        </span>
-                    </td>
-                </tr>
-            </ng-container>
-        </table>
-        <app-spinner *ngIf="isLoading"></app-spinner>
-        <div class="page-buttons" *ngIf="!isLoading">
-            <button (click)="firstPage()"
-                    [disabled]="pageState.isFirstPage"><<</button>
-            <button (click)="previousPage()"
-                    [disabled]="pageState.isFirstPage"><</button>
-            <span>{{pageState.currentNumberPage + 1}} de {{pageState.lastPage + 1}}</span>
-            <button (click)="nextPage()"
-                    [disabled]="pageState.isLastPage">></button>
-            <button (click)="lastPage()"
-                    [disabled]="pageState.isLastPage">>></button>
-        </div>
-    </div>
+  <div class="breadcrumbs">
+    <p>
+      <span routerLink="/home">Inicio > </span>
+      <span class="active">Proveedores</span>
+    </p>
+    <button class="outline" routerLink="/create-vendor">Nuevo</button>
+  </div>
+  <div class="card">
+    <table>
+      <tr>
+        <th>CIF</th>
+        <th>Nombre</th>
+        <th>Localidad</th>
+        <th></th>
+      </tr>
+      @if (!isLoading) {
+        @for (vendor of vendors; track vendor; let i = $index) {
+          <tr>
+            <td>{{vendor.cif}}</td>
+            <td>{{vendor.nombre}}</td>
+            <td>{{vendor.localidad}}</td>
+            <td class="icons">
+              <span (click)="showVendor(i)">
+                <img src="/assets/icons_app-main/eye.svg" alt="">
+              </span>
+              <span class="m-l" routerLink="/update-vendor/{{vendor.id}}">
+                <img src="/assets/icons_app-main/edit.svg" alt="">
+              </span>
+              <span class="m-l" (click)="setVendorDeleteId(vendor.id)">
+                <img src="/assets/icons_app-main/trash.svg" alt="">
+              </span>
+            </td>
+          </tr>
+        }
+      }
+    </table>
+    @if (isLoading) {
+      <app-spinner></app-spinner>
+    }
+    @if (!isLoading) {
+      <div class="page-buttons">
+        <button (click)="firstPage()"
+        [disabled]="pageState.isFirstPage"><<</button>
+        <button (click)="previousPage()"
+        [disabled]="pageState.isFirstPage"><</button>
+        <span>{{pageState.currentNumberPage + 1}} de {{pageState.lastPage + 1}}</span>
+        <button (click)="nextPage()"
+        [disabled]="pageState.isLastPage">></button>
+        <button (click)="lastPage()"
+        [disabled]="pageState.isLastPage">>></button>
+      </div>
+    }
+  </div>
 </div>
 <div class="overlay" #overlay>
-    <div class="modal">
-        <div class="modal-header">
-            <span (click)="toggleModal()">&#x2715;</span>
-        </div>
-        <div class="modal-body">
-            <table class="side-header">
-                <tr>
-                    <th>Nombre</th>
-                    <td>{{vendors[vendorIndex]?.nombre}}</td>
-                </tr>
-                <tr>
-                    <th>CIF</th>
-                    <td>{{vendors[vendorIndex]?.cif}}</td>
-                </tr>
-                <tr>
-                    <th>Dirección</th>
-                    <td>{{vendors[vendorIndex]?.direccion}}</td>
-                </tr>
-                <tr>
-                    <th>Localidad</th>
-                    <td>{{vendors[vendorIndex]?.localidad}}</td>
-                </tr>
-                <tr>
-                    <th>Email</th>
-                    <td>{{vendors[vendorIndex]?.email}}</td>
-                </tr>
-                <tr>
-                    <th>Teléfono</th>
-                    <td>{{vendors[vendorIndex]?.telefono}}</td>
-                </tr>
-            </table>
-        </div>
+  <div class="modal">
+    <div class="modal-header">
+      <span (click)="toggleModal()">&#x2715;</span>
     </div>
+    <div class="modal-body">
+      <table class="side-header">
+        <tr>
+          <th>Nombre</th>
+          <td>{{vendors[vendorIndex]?.nombre}}</td>
+        </tr>
+        <tr>
+          <th>CIF</th>
+          <td>{{vendors[vendorIndex]?.cif}}</td>
+        </tr>
+        <tr>
+          <th>Dirección</th>
+          <td>{{vendors[vendorIndex]?.direccion}}</td>
+        </tr>
+        <tr>
+          <th>Localidad</th>
+          <td>{{vendors[vendorIndex]?.localidad}}</td>
+        </tr>
+        <tr>
+          <th>Email</th>
+          <td>{{vendors[vendorIndex]?.email}}</td>
+        </tr>
+        <tr>
+          <th>Teléfono</th>
+          <td>{{vendors[vendorIndex]?.telefono}}</td>
+        </tr>
+      </table>
+    </div>
+  </div>
 </div>
 <div class="overlay" #overlaySmall>
-    <div class="modal small">
-        <div class="modal-header">
-            <span (click)="toggleSmallModal()">&#x2715;</span>
-        </div>
-        <div class="modal-body">
-            <p>¿Está seguro de eliminar el proveedor?</p>
-        </div>
-        <div class="modal-footer">
-            <button class="outline"
-                    (click)="toggleSmallModal()">Cancelar</button>
-            <button (click)="deleteVendor()"
-                    type="button"
-                    [disabled]="isDeleting">
-                    <span *ngIf="isDeleting">Espere...</span>
-                    <span *ngIf="!isDeleting">Aceptar</span>
-            </button>
-        </div>
+  <div class="modal small">
+    <div class="modal-header">
+      <span (click)="toggleSmallModal()">&#x2715;</span>
     </div>
+    <div class="modal-body">
+      <p>¿Está seguro de eliminar el proveedor?</p>
+    </div>
+    <div class="modal-footer">
+      <button class="outline"
+      (click)="toggleSmallModal()">Cancelar</button>
+      <button (click)="deleteVendor()"
+        type="button"
+        [disabled]="isDeleting">
+        @if (isDeleting) {
+          <span>Espere...</span>
+        }
+        @if (!isDeleting) {
+          <span>Aceptar</span>
+        }
+      </button>
+    </div>
+  </div>
 </div>

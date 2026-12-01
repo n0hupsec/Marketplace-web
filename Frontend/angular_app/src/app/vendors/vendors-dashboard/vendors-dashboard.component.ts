@@ -1,10 +1,12 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { VendorsService } from 'src/app/services/vendors.service';
 
 @Component({
-  selector: 'app-vendors-dashboard',
-  templateUrl: './vendors-dashboard.component.html',
-  styleUrls: ['./vendors-dashboard.component.scss']
+    selector: 'app-vendors-dashboard',
+    templateUrl: './vendors-dashboard.component.html',
+    styleUrls: ['./vendors-dashboard.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class VendorsDashboardComponent implements OnInit {
 

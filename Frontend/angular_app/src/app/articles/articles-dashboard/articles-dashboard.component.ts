@@ -1,11 +1,13 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { Component, ElementRef, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ArticlesService } from 'src/app/services/articles.service';
 
 @Component({
-  selector: 'app-articles-dashboard',
-  templateUrl: './articles-dashboard.component.html',
-  styleUrls: ['./articles-dashboard.component.scss']
+    selector: 'app-articles-dashboard',
+    templateUrl: './articles-dashboard.component.html',
+    styleUrls: ['./articles-dashboard.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ArticlesDashboardComponent implements OnInit {
 
@@ -13,7 +15,7 @@ export class ArticlesDashboardComponent implements OnInit {
   @ViewChild('overlay') overlayRef: ElementRef = new ElementRef({});
   @ViewChild('overlaySmall') overlaySmallRef: ElementRef = new ElementRef({});
   articles: Array<any> = [];
-  form: FormGroup = new FormGroup({});
+  form: UntypedFormGroup = new UntypedFormGroup({});
   isSearching: boolean = false;
   articleIndex: number = 0;
   articleDeleteId: string = '';
@@ -31,8 +33,8 @@ export class ArticlesDashboardComponent implements OnInit {
                             console.log(err);
                           }
                         })
-    this.form = new FormGroup({
-      modelTerm: new FormControl('')
+    this.form = new UntypedFormGroup({
+      modelTerm: new UntypedFormControl('')
     })
     this.onSearchChanges();
   }

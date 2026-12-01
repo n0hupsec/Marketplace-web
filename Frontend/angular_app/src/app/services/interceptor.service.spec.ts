@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { HTTP_INTERCEPTORS, HttpClient } from '@angular/common/http';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HTTP_INTERCEPTORS, HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { InterceptorService } from './interceptor.service';
@@ -12,9 +12,9 @@ describe('InterceptorService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule, RouterTestingModule],
-      providers: [{ provide: HTTP_INTERCEPTORS, useClass: InterceptorService, multi: true }]
-    });
+    imports: [RouterTestingModule],
+    providers: [{ provide: HTTP_INTERCEPTORS, useClass: InterceptorService, multi: true }, provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
+});
     http = TestBed.inject(HttpClient);
     httpMock = TestBed.inject(HttpTestingController);
     router = TestBed.inject(Router);

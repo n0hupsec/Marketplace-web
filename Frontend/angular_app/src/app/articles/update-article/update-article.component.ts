@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ArticlesService } from 'src/app/services/articles.service';
 
 @Component({
-  selector: 'app-update-article',
-  templateUrl: './update-article.component.html',
-  styleUrls: ['./update-article.component.scss']
+    selector: 'app-update-article',
+    templateUrl: './update-article.component.html',
+    styleUrls: ['./update-article.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class UpdateArticleComponent implements OnInit {
 

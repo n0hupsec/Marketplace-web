@@ -1,17 +1,19 @@
-import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ArticlesService } from 'src/app/services/articles.service';
 import { OffersService } from 'src/app/services/offers.service';
 import { VendorsService } from 'src/app/services/vendors.service';
 
 @Component({
-  selector: 'app-offers-dashboard',
-  templateUrl: './offers-dashboard.component.html',
-  styleUrls: ['./offers-dashboard.component.scss']
+    selector: 'app-offers-dashboard',
+    templateUrl: './offers-dashboard.component.html',
+    styleUrls: ['./offers-dashboard.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class OffersDashboardComponent implements OnInit {
 
-  form: FormGroup = new FormGroup({});
+  form: UntypedFormGroup = new UntypedFormGroup({});
   articles: Array<any> = [];
   articleSelected: any = null;
   vendors: Array<any> = [];
@@ -23,9 +25,9 @@ export class OffersDashboardComponent implements OnInit {
               private offersService: OffersService) { }
 
   ngOnInit(): void {
-    this.form = new FormGroup({
-      articuloTerm: new FormControl(''),
-      proveedorTerm: new FormControl('')
+    this.form = new UntypedFormGroup({
+      articuloTerm: new UntypedFormControl(''),
+      proveedorTerm: new UntypedFormControl('')
     })
     this.searchArticles();
     this.searchVendors();

@@ -1,5 +1,7 @@
-<div class="toast" 
-     [ngClass]="classToast" 
-     *ngIf="isShowToast">
+@if (isShowToast) {
+  <div class="toast"
+    [ngClass]="classToast"
+    >
     <p>{{messageToast}}</p>
-</div>
+  </div>
+}

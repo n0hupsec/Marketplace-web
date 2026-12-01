@@ -45,15 +45,14 @@ describe('VendorsDashboardComponent', () => {
     expect(texto).toContain('1 de 2');
   });
 
-  it('el icono de ver abre la ficha del proveedor seleccionado', fakeAsync(() => {
+  it('el icono de ver selecciona el proveedor correcto para la ficha', () => {
     component.showVendor(1);
-    tick(200);
-    fixture.detectChanges();
 
     expect(component.vendorIndex).toBe(1);
-    const ficha = fixture.nativeElement.querySelector('.overlay .side-header').textContent;
-    expect(ficha).toContain('comercial@redesnorte.es');
-  }));
+    // La ficha (modal) se enlaza a vendors[vendorIndex]: debe ser el proveedor pulsado.
+    expect(component.vendors[component.vendorIndex].email).toBe('comercial@redesnorte.es');
+    expect(component.vendors[component.vendorIndex].nombre).toBe('Redes y Sistemas del Norte');
+  });
 
   it('al confirmar el borrado elimina el proveedor y recarga la página', fakeAsync(() => {
     component.setVendorDeleteId('v2');

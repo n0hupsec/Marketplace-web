@@ -1,16 +1,18 @@
-import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
-  selector: 'app-signup',
-  templateUrl: './signup.component.html',
-  styleUrls: ['./signup.component.scss']
+    selector: 'app-signup',
+    templateUrl: './signup.component.html',
+    styleUrls: ['./signup.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class SignupComponent implements OnInit {
 
-  form: FormGroup = new FormGroup({});
+  form: UntypedFormGroup = new UntypedFormGroup({});
   validationMessages: Array<string> = [];
   serverValidation: boolean = false;
 
@@ -18,14 +20,14 @@ export class SignupComponent implements OnInit {
               private router: Router) { }
 
   ngOnInit(): void {
-    this.form = new FormGroup({
-      nombre: new FormControl('', [Validators.required]),
-      apellidos: new FormControl('', [Validators.required]),
-      email: new FormControl('', [Validators.required,
+    this.form = new UntypedFormGroup({
+      nombre: new UntypedFormControl('', [Validators.required]),
+      apellidos: new UntypedFormControl('', [Validators.required]),
+      email: new UntypedFormControl('', [Validators.required,
                                   Validators.pattern(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,10}$/)]),
-      password: new FormControl('', [Validators.required,
+      password: new UntypedFormControl('', [Validators.required,
                                      Validators.pattern(/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?!.*\s).*$/)]),
-      repitePassword: new FormControl('', [Validators.required])
+      repitePassword: new UntypedFormControl('', [Validators.required])
     })
   }
 

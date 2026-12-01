@@ -1,17 +1,19 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastService } from 'src/app/services/toast.service';
 import { VendorsService } from 'src/app/services/vendors.service';
 
 @Component({
-  selector: 'app-vendor-form',
-  templateUrl: './vendor-form.component.html',
-  styleUrls: ['./vendor-form.component.scss']
+    selector: 'app-vendor-form',
+    templateUrl: './vendor-form.component.html',
+    styleUrls: ['./vendor-form.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class VendorFormComponent implements OnInit {
 
-  form: FormGroup = new FormGroup({});
+  form: UntypedFormGroup = new UntypedFormGroup({});
   isShowValidation: boolean = false;
   isLoading: boolean = false;
   @Input() vendor: any = {};
@@ -22,15 +24,15 @@ export class VendorFormComponent implements OnInit {
               private router: Router) { }
 
   ngOnInit(): void {
-    this.form = new FormGroup({
-      nombre: new FormControl('', [Validators.required]),
-      cif: new FormControl('', [Validators.required,
+    this.form = new UntypedFormGroup({
+      nombre: new UntypedFormControl('', [Validators.required]),
+      cif: new UntypedFormControl('', [Validators.required,
                                 Validators.pattern(/([ABCDEFGHPQS])([0-9]{8})/i)]),
-      direccion: new FormControl(''),
-      localidad: new FormControl(''),
-      email: new FormControl('', [Validators.required,
+      direccion: new UntypedFormControl(''),
+      localidad: new UntypedFormControl(''),
+      email: new UntypedFormControl('', [Validators.required,
                                   Validators.pattern(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,10}$/)]),
-      telefono: new FormControl('')
+      telefono: new UntypedFormControl('')
     })
   }
 

@@ -1,17 +1,19 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ArticlesService } from 'src/app/services/articles.service';
 import { ToastService } from 'src/app/services/toast.service';
 
 @Component({
-  selector: 'app-article-form',
-  templateUrl: './article-form.component.html',
-  styleUrls: ['./article-form.component.scss']
+    selector: 'app-article-form',
+    templateUrl: './article-form.component.html',
+    styleUrls: ['./article-form.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ArticleFormComponent implements OnInit {
 
-  form: FormGroup = new FormGroup({});
+  form: UntypedFormGroup = new UntypedFormGroup({});
   isLoading: boolean = false;
   @Input() article: any = {};
   @Input() saveMode: string = '';
@@ -21,12 +23,12 @@ export class ArticleFormComponent implements OnInit {
               private router: Router) { }
 
   ngOnInit(): void {
-    this.form = new FormGroup({
-      sku: new FormControl('', [Validators.required, Validators.minLength(4)]),
-      marca: new FormControl('', [Validators.required]),
-      modelo: new FormControl('', [Validators.required]),
-      genero: new FormControl('Mujer'),
-      descripcion: new FormControl('')
+    this.form = new UntypedFormGroup({
+      sku: new UntypedFormControl('', [Validators.required, Validators.minLength(4)]),
+      marca: new UntypedFormControl('', [Validators.required]),
+      modelo: new UntypedFormControl('', [Validators.required]),
+      genero: new UntypedFormControl('Mujer'),
+      descripcion: new UntypedFormControl('')
     })
   }
 

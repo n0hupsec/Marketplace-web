@@ -1,18 +1,20 @@
-import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ArticlesService } from 'src/app/services/articles.service';
 import { OffersService } from 'src/app/services/offers.service';
 import { VendorsService } from 'src/app/services/vendors.service';
 
 @Component({
-  selector: 'app-offer-form',
-  templateUrl: './offer-form.component.html',
-  styleUrls: ['./offer-form.component.scss']
+    selector: 'app-offer-form',
+    templateUrl: './offer-form.component.html',
+    styleUrls: ['./offer-form.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class OfferFormComponent implements OnInit {
 
-  form: FormGroup = new FormGroup({});
+  form: UntypedFormGroup = new UntypedFormGroup({});
   articles: Array<any> = [];
   selectedArticle: any = {};
   vendors: Array<any> = [];
@@ -24,21 +26,21 @@ export class OfferFormComponent implements OnInit {
               private router: Router) { }
 
   ngOnInit(): void {
-    this.form = new FormGroup({
-      articuloTerm: new FormControl(''),
-      articulo: new FormGroup({
-        marca: new FormControl(''),
-        modelo: new FormControl(''),
-        genero: new FormControl(''),
+    this.form = new UntypedFormGroup({
+      articuloTerm: new UntypedFormControl(''),
+      articulo: new UntypedFormGroup({
+        marca: new UntypedFormControl(''),
+        modelo: new UntypedFormControl(''),
+        genero: new UntypedFormControl(''),
       }),
-      proveedorTerm: new FormControl(''),
-      proveedor: new FormGroup({
-        nombre: new FormControl(''),
-        cif: new FormControl(''),
-        localidad: new FormControl(''),
+      proveedorTerm: new UntypedFormControl(''),
+      proveedor: new UntypedFormGroup({
+        nombre: new UntypedFormControl(''),
+        cif: new UntypedFormControl(''),
+        localidad: new UntypedFormControl(''),
       }),
-      precio: new FormControl(null),
-      plazoEntregaDias: new FormControl(null)
+      precio: new UntypedFormControl(null),
+      plazoEntregaDias: new UntypedFormControl(null)
     })
     this.searchArticles();
     this.searchVendors();

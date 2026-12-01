@@ -1,81 +1,91 @@
 <div class="container">
-    <div class="breadcrumbs">
-        <p>
-            <span routerLink="/home">Inicio > </span>
-            <span class="active">Ofertas</span>
-        </p>
-        <button class="outline" routerLink="/create-offer">Nueva</button>
-    </div>
-    <div class="card">
-        <form class="search" [formGroup]="form">
-            <div class="relative">
-                <input type="text"
-                       placeholder="Modelo artículo"
-                       formControlName="articuloTerm">
-                <div class="search-results">
-                    <div class="item"
-                         *ngFor="let article of articles"
-                         (click)="setSelectedArticle(article)">
-                        {{article.marca}} | {{article.modelo}} | {{article.genero}}
-                    </div>
-                </div>
-                <div class="selected-item" *ngIf="articleSelected">
-                    <span>
-                        {{articleSelected?.marca}} | 
-                        {{articleSelected?.modelo}} | 
-                        {{articleSelected?.genero}}
-                    </span>
-                    <span (click)="clearSelectedArticle()">&times;</span>
-                </div>
+  <div class="breadcrumbs">
+    <p>
+      <span routerLink="/home">Inicio > </span>
+      <span class="active">Ofertas</span>
+    </p>
+    <button class="outline" routerLink="/create-offer">Nueva</button>
+  </div>
+  <div class="card">
+    <form class="search" [formGroup]="form">
+      <div class="relative">
+        <input type="text"
+          placeholder="Modelo artículo"
+          formControlName="articuloTerm">
+        <div class="search-results">
+          @for (article of articles; track article) {
+            <div class="item"
+              (click)="setSelectedArticle(article)">
+              {{article.marca}} | {{article.modelo}} | {{article.genero}}
             </div>
-            <div class="relative">
-                <input type="text"
-                       placeholder="Nombre proveedor"
-                       formControlName="proveedorTerm">
-                <div class="search-results">
-                    <div class="item"
-                         *ngFor="let vendor of vendors"
-                         (click)="setSelectedVendor(vendor)">
-                        {{vendor.nombre}} | {{vendor.localidad}}
-                    </div>
-                </div>
-                <div class="selected-item" *ngIf="vendorSelected">
-                    <span>
-                        {{vendorSelected?.nombre}} |
-                        {{vendorSelected?.localidad}}
-                    </span>
-                    <span (click)="clearSelectedVendor()">&times;</span>
-                </div>
+          }
+        </div>
+        @if (articleSelected) {
+          <div class="selected-item">
+            <span>
+              {{articleSelected?.marca}} |
+              {{articleSelected?.modelo}} |
+              {{articleSelected?.genero}}
+            </span>
+            <span (click)="clearSelectedArticle()">&times;</span>
+          </div>
+        }
+      </div>
+      <div class="relative">
+        <input type="text"
+          placeholder="Nombre proveedor"
+          formControlName="proveedorTerm">
+        <div class="search-results">
+          @for (vendor of vendors; track vendor) {
+            <div class="item"
+              (click)="setSelectedVendor(vendor)">
+              {{vendor.nombre}} | {{vendor.localidad}}
             </div>
-        </form>
-        <table>
-            <tr>
-                <th colspan="3">Artículo</th>
-                <th colspan="2">Proveedor</th>
-            </tr>
-            <tr>
-                <th>Marca</th>
-                <th>Modelo</th>
-                <th>Género</th>
-                <th>Nombre</th>
-                <th>Localidad</th>
-                <th>Precio</th>
-                <th>Plazo Entrega (días)</th>
-                <th>Fecha oferta</th>
-            </tr>
-            <tr *ngFor="let offer of offers">
-                <td>{{offer.articulo.marca}}</td>
-                <td>{{offer.articulo.modelo}}</td>
-                <td>{{offer.articulo.genero}}</td>
-                <td>{{offer.proveedor.nombre}}</td>
-                <td>{{offer.proveedor.localidad}}</td>
-                <td>{{offer.precio | prices }}</td>
-                <td>{{offer.plazoEntregaDias}}</td>
-                <td>{{offer.fechaCreacion | date: 'dd/MM/yyyy'}}</td>
-            </tr>
-            <tr *ngIf="offers.length === 0">
-                <td colspan="7">No se encontraron ofertas</td>
-            </tr>
-        </table>
-    </div>
+          }
+        </div>
+        @if (vendorSelected) {
+          <div class="selected-item">
+            <span>
+              {{vendorSelected?.nombre}} |
+              {{vendorSelected?.localidad}}
+            </span>
+            <span (click)="clearSelectedVendor()">&times;</span>
+          </div>
+        }
+      </div>
+    </form>
+    <table>
+      <tr>
+        <th colspan="3">Artículo</th>
+        <th colspan="2">Proveedor</th>
+      </tr>
+      <tr>
+        <th>Marca</th>
+        <th>Modelo</th>
+        <th>Género</th>
+        <th>Nombre</th>
+        <th>Localidad</th>
+        <th>Precio</th>
+        <th>Plazo Entrega (días)</th>
+        <th>Fecha oferta</th>
+      </tr>
+      @for (offer of offers; track offer) {
+        <tr>
+          <td>{{offer.articulo.marca}}</td>
+          <td>{{offer.articulo.modelo}}</td>
+          <td>{{offer.articulo.genero}}</td>
+          <td>{{offer.proveedor.nombre}}</td>
+          <td>{{offer.proveedor.localidad}}</td>
+          <td>{{offer.precio | prices }}</td>
+          <td>{{offer.plazoEntregaDias}}</td>
+          <td>{{offer.fechaCreacion | date: 'dd/MM/yyyy'}}</td>
+        </tr>
+      }
+      @if (offers.length === 0) {
+        <tr>
+          <td colspan="7">No se encontraron ofertas</td>
+        </tr>
+      }
+    </table>
+  </div>
 </div>

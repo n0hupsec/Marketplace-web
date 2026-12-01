@@ -1,0 +1,41 @@
+version: 2
+updates:
+  # Microservicio de autenticación (Node.js)
+  - package-ecosystem: npm
+    directory: /Auth-api/apiauth
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      auth-api-deps:
+        patterns:
+          - "*"
+
+  # Frontend (Angular)
+  - package-ecosystem: npm
+    directory: /Frontend/angular_app
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      frontend-deps:
+        patterns:
+          - "*"
+
+  # API de catálogo (Spring Boot / Maven)
+  - package-ecosystem: maven
+    directory: /Backend/spring_apirest
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      backend-deps:
+        patterns:
+          - "*"
+
+  # GitHub Actions
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
