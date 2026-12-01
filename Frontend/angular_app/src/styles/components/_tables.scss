@@ -1,0 +1,52 @@
+table {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-collapse: collapse;
+
+    th {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        text-align: left;
+        border-bottom: 1px solid $regular-font-color;
+    }
+
+    td {
+        padding: 0.5rem 1rem;
+        border-bottom: 1px solid lightgray;
+
+        &.icons {
+            span {
+                img {
+                    height: 26px;
+                    width: 26px;
+                }
+            }
+        }
+
+    }
+
+    img {
+        cursor: pointer;
+    }
+
+    &.side-header {
+        max-width: 620px;
+        margin: 0 auto;
+        border-collapse: separate;
+
+        th {
+            background-color: $brand-color;
+            color: white;
+            border: 1px solid $brand-color;
+        }
+
+        td {
+            border: 1px solid $brand-color;
+        }
+
+    }
+
+}
+

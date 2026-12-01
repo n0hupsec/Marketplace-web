@@ -1,0 +1,13 @@
+<div class="container">
+    <div class="breadcrumbs">
+        <p>
+            <span routerLink="/home">Inicio > </span>
+            <span routerLink="/vendors">Proveedores > </span>
+            <span class="active">Modificar proveedor</span>
+        </p>
+    </div>
+    <div class="card">
+        <app-vendor-form [vendor]="vendor"
+                         [saveMode]="'update'"></app-vendor-form>
+    </div>
+</div>
