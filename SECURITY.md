@@ -101,7 +101,7 @@ bruta o de diccionario contra las contraseñas.
 
 **Corrección:** rate limiting por IP (`express-rate-limit`): 10 intentos cada 15 minutos
 por defecto, configurable, y `429` al superarlo. Es la misma idea que persigue el
-proyecto [vigia-ssh](https://github.com/n0hupsec/vigia-ssh) pero a nivel de aplicación
+proyecto [ssh-shield](https://github.com/n0hupsec/ssh-shield) pero a nivel de aplicación
 HTTP en lugar de SSH.
 
 ## Notas de despliegue
