@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  auth-api:
+    name: Auth API · Node + Jest
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Auth-api/apiauth
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: Auth-api/apiauth/package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  backend:
+    name: API de catálogo · Spring Boot + JUnit
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Backend/spring_apirest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: maven
+      - run: mvn -B -ntp test
+
+  frontend:
+    name: Frontend · Angular + Karma
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Frontend/angular_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 16
+          cache: npm
+          cache-dependency-path: Frontend/angular_app/package-lock.json
+      - run: npm ci
+      - run: npx ng test --watch=false --browsers=ChromeHeadlessCI
+      - run: npx ng build --configuration production
+
+  docker:
+    name: Imágenes Docker
+    runs-on: ubuntu-latest
+    env:
+      DB_PASSWORD: ci-password
+      JWT_SECRET: ci-secret-solo-para-construir-imagenes-0123456789
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: docker compose build

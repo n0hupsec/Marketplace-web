@@ -12,6 +12,12 @@ app.use(express.json()); // Parsea los JSON entrantes a JavaScript;
 app.use(cookieParser()); // Parsea las cookies entrantes a JavaScript;
 app.use('/users', users);
 
-app.listen(3000, () => {
-    console.log('Servidor escuchando en http://localhost:3000');
-})
+// Se exporta la app para poder testearla sin abrir el puerto.
+module.exports = app;
+
+// Solo escucha cuando se ejecuta directamente (node app.js), no al importarla en los tests.
+if (require.main === module) {
+    app.listen(3000, () => {
+        console.log('Servidor escuchando en http://localhost:3000');
+    });
+}

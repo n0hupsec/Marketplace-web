@@ -1,25 +1,10 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { OfferFormComponent } from './offer-form.component';
+import { setupComponent } from '../../testing/test-helpers';
 
 describe('OfferFormComponent', () => {
-  let component: OfferFormComponent;
-  let fixture: ComponentFixture<OfferFormComponent>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [ OfferFormComponent ]
-    })
-    .compileComponents();
-  });
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(OfferFormComponent);
-    component = fixture.componentInstance;
+  it('se crea y se renderiza sin errores', async () => {
+    const fixture = await setupComponent(OfferFormComponent);
     fixture.detectChanges();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });

@@ -1,25 +1,10 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { ArticlesDashboardComponent } from './articles-dashboard.component';
+import { setupComponent } from '../../testing/test-helpers';
 
 describe('ArticlesDashboardComponent', () => {
-  let component: ArticlesDashboardComponent;
-  let fixture: ComponentFixture<ArticlesDashboardComponent>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [ ArticlesDashboardComponent ]
-    })
-    .compileComponents();
-  });
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(ArticlesDashboardComponent);
-    component = fixture.componentInstance;
+  it('se crea y se renderiza sin errores', async () => {
+    const fixture = await setupComponent(ArticlesDashboardComponent);
     fixture.detectChanges();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });

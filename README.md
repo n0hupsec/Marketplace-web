@@ -1,5 +1,7 @@
 # Marketplace — Gestión de artículos, proveedores y ofertas
 
+[![CI](https://github.com/mario98721/Marketplace-web/actions/workflows/ci.yml/badge.svg)](https://github.com/mario98721/Marketplace-web/actions/workflows/ci.yml)
+
 Aplicación web full-stack de gestión comercial centrada en relacionar **artículos**,
 **proveedores** y **ofertas**: se dan de alta artículos y proveedores y, a partir de
 ellos, se crean ofertas (un proveedor ofrece un artículo a un precio y un plazo de
@@ -8,8 +10,9 @@ de usuario mediante JWT.
 
 Es mi **proyecto final del Bootcamp Full Stack Web Developer**: diseñé y construí las
 tres capas —interfaz, API y autenticación— y la comunicación entre ellas. Posteriormente
-le realicé una **auditoría de seguridad**, completé el CRUD y lo dockericé; el detalle de
-esa fase está en [`SECURITY.md`](./SECURITY.md).
+le realicé una **auditoría de seguridad**, completé el CRUD, lo dockericé y le añadí
+**tests automáticos con integración continua**; el detalle de la auditoría está en
+[`SECURITY.md`](./SECURITY.md).
 
 ![Pantalla de inicio de sesión](docs/InicioApp.png)
 
@@ -61,6 +64,27 @@ Tras la versión de bootcamp, el proyecto se revisó y endureció (detalle en
 
 Ningún secreto vive en el repositorio: todo se configura con ficheros `.env` (ignorados
 por git), y se incluye `.env.example` como plantilla.
+
+## Tests
+
+El proyecto tiene **92 tests automáticos** que se ejecutan en cada push con GitHub Actions:
+
+| Capa | Herramientas | Tests | Qué cubren |
+|------|--------------|------:|------------|
+| Autenticación (Node) | Jest + Supertest | 21 | Registro y login, cookie JWT, consultas parametrizadas frente a inyección SQL, enumeración de usuarios, rate limiting y secreto obligatorio |
+| API de catálogo (Spring) | JUnit 5 + MockMvc + H2 | 19 | Filtro JWT (token válido, caducado, manipulado, de otro secreto y emitido por el micro de Node), API cerrado sin sesión y CRUD de proveedores de punta a punta |
+| Frontend (Angular) | Jasmine + Karma | 52 | Interceptor que envía la cookie al API, servicios HTTP, guard de sesión, formulario y panel de proveedores y renderizado de los componentes |
+
+La CI comprueba además que el build de producción de Angular y las imágenes Docker se
+construyen correctamente.
+
+Para ejecutarlos en local:
+
+```bash
+cd Auth-api/apiauth && npm test
+cd Backend/spring_apirest && mvn test
+cd Frontend/angular_app && npx ng test --watch=false --browsers=ChromeHeadlessCI
+```
 
 ## Cómo ejecutarlo
 
