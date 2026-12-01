@@ -13,7 +13,7 @@ jobs:
         working-directory: Auth-api/apiauth
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
           cache: npm
@@ -44,7 +44,7 @@ jobs:
         working-directory: Frontend/angular_app
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
