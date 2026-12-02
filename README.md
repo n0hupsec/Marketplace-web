@@ -8,11 +8,8 @@ ellos, se crean ofertas (un proveedor ofrece un artículo a un precio y un plazo
 entrega) que más tarde pueden consultarse. Incluye registro, inicio de sesión y sesión
 de usuario mediante JWT.
 
-Es mi **proyecto final del Bootcamp Full Stack Web Developer**: diseñé y construí las
-tres capas —interfaz, API y autenticación— y la comunicación entre ellas. Posteriormente
-le realicé una **auditoría de seguridad**, completé el CRUD, lo dockericé y le añadí
-**tests automáticos con integración continua**; el detalle de la auditoría está en
-[`SECURITY.md`](./SECURITY.md).
+Este fue mi **proyecto final del Bootcamp Full Stack Web Developer** donde diseñé y construí las
+tres capas —interfaz, API y autenticación— y la comunicación entre ellas.
 
 ![Pantalla de inicio de sesión](docs/InicioApp.png)
 
@@ -53,17 +50,14 @@ USUARIO  →  ANGULAR  →  API REST (SPRING BOOT)  →  JPA / HIBERNATE  →  M
 
 ## Seguridad
 
-Tras la versión de bootcamp, el proyecto se revisó y endureció (detalle en
-[`SECURITY.md`](./SECURITY.md)):
+Tras la versión de bootcamp, el proyecto se revisó y se auditó ayudando a solventar brechas 
+(detalle en [`SECURITY.md`](./SECURITY.md)):
 
 - **Inyección SQL** en registro y login → consultas parametrizadas.
 - **Secretos en claro** (contraseña de BD, secreto JWT) → variables de entorno.
 - **API de catálogo sin autenticación** → filtro que valida el JWT en el backend.
 - **Fuerza bruta en el login** → rate limiting por IP.
 - Expiración del token, enumeración de usuarios y manejo de errores.
-
-Ningún secreto vive en el repositorio: todo se configura con ficheros `.env` (ignorados
-por git), y se incluye `.env.example` como plantilla.
 
 ## Tests
 
@@ -88,7 +82,7 @@ cd Frontend/angular_app && npx ng test --watch=false --browsers=ChromeHeadlessCI
 
 ## Cómo ejecutarlo
 
-### Opción A — Docker (recomendada)
+### Opción recomendada — Docker
 
 ```bash
 cp .env.example .env     # y rellena DB_PASSWORD y JWT_SECRET
@@ -110,17 +104,6 @@ demostración** listo para entrar:
 
 - **Usuario:** `demo@demo.com`
 - **Contraseña:** `Demo1234`
-
-### Opción B — Manual
-
-Necesitas MySQL, Node 16+ y JDK 8 + Maven.
-
-1. **Base de datos:** crea la BD e importa el esquema de `Database/app.sql`.
-2. **Auth API:** en `Auth-api/apiauth`, copia `.env.example` a `.env`, `npm install`, `npm start`.
-3. **API de catálogo:** en `Backend/spring_apirest`, exporta las variables y `mvn spring-boot:run`.
-4. **Frontend:** en `Frontend/angular_app`, `npm install`, `npm start`.
-
-> El `JWT_SECRET` debe ser **el mismo** en el auth y en el backend de Spring.
 
 ## Endpoints principales
 
