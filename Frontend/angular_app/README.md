@@ -1,6 +1,6 @@
 # App
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 13.3.6.
+Proyecto generado con [Angular CLI](https://github.com/angular/angular-cli) y migrado a Angular 22.
 
 ## Development server
 

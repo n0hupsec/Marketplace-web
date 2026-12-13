@@ -21,7 +21,7 @@ const COOKIE_SECURE = process.env.COOKIE_SECURE !== 'false';
 const COOKIE_SAMESITE = process.env.COOKIE_SAMESITE || 'lax';
 
 // Rate limiting del login: frena los ataques de fuerza bruta a nivel de
-// aplicacion (misma filosofia que vigia-ssh, pero sobre HTTP). Por defecto,
+// aplicacion (misma idea que ssh-shield, pero sobre HTTP). Por defecto,
 // 10 intentos por IP cada 15 minutos; al superarlo responde 429.
 const loginLimiter = rateLimit({
     windowMs: Number(process.env.LOGIN_RATE_WINDOW_MS) || 15 * 60 * 1000,
@@ -42,8 +42,7 @@ app.post('/', (req, resp) => {
     }
 
     const hash = bcrypt.hashSync(password, 10);
-    // Consulta parametrizada: los valores viajan separados del SQL, así que
-    // no es posible inyectar (antes se concatenaba req.body directo al string).
+    // Consulta parametrizada: los valores viajan separados del SQL.
     const query = `INSERT INTO usuarios (id, nombre, apellidos, email, password)
     VALUES (?, ?, ?, ?, ?)`;
 
@@ -54,7 +53,6 @@ app.post('/', (req, resp) => {
             });
         }
         if (error) {
-            // Antes cualquier error distinto de 1062 devolvía 200 "ok".
             return resp.status(500).json({
                 message: 'El servidor no se encuentra disponible en estos momentos'
             });
@@ -78,15 +76,13 @@ app.post('/login', loginLimiter, (req, resp) => {
 
     const query = `SELECT * FROM usuarios WHERE email = ? LIMIT 1`;
     connection.query(query, [email], (err, data) => {
-        // El error se comprueba antes de usar data (antes se leía data.length
-        // aunque la consulta hubiera fallado, lo que reventaba el servidor).
+        // Se comprueba el error antes de usar data.
         if (err) {
             return resp.status(500).json({
                 message: 'El servidor no se encuentra disponible en estos momentos'
             });
         }
-        // Mismo mensaje para email inexistente y contraseña incorrecta: evita
-        // la enumeración de usuarios (antes decía "El email no existe").
+        // Mismo mensaje para email inexistente y contraseña incorrecta: evita enumerar usuarios.
         if (data.length === 0 || !bcrypt.compareSync(password, data[0].password)) {
             return resp.status(401).json({
                 message: 'Credenciales incorrectas'

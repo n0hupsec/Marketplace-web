@@ -8,8 +8,10 @@ ellos, se crean ofertas (un proveedor ofrece un artículo a un precio y un plazo
 entrega) que más tarde pueden consultarse. Incluye registro, inicio de sesión y sesión
 de usuario mediante JWT.
 
-Este fue mi **proyecto final del Bootcamp Full Stack Web Developer** donde diseñé y construí las
-tres capas —interfaz, API y autenticación— y la comunicación entre ellas.
+La base de la aplicación es mi **proyecto final del Bootcamp Full Stack Web Developer**:
+diseñé y construí las tres capas (interfaz, API y autenticación) y la comunicación entre
+ellas. Después se amplió con una revisión de seguridad, tests automáticos, CI y la
+migración a Angular 22.
 
 ![Pantalla de inicio de sesión](docs/InicioApp.png)
 
@@ -35,7 +37,7 @@ USUARIO  →  ANGULAR  →  API REST (SPRING BOOT)  →  JPA / HIBERNATE  →  M
 
 | Capa | Tecnología |
 |------|------------|
-| Frontend | Angular 13 (TypeScript) |
+| Frontend | Angular 22 (TypeScript) |
 | API de catálogo | Spring Boot 2.6 (Java 8), Spring Data JPA / Hibernate |
 | Autenticación | Node.js + Express, bcrypt, JWT |
 | Base de datos | MySQL 8 |
@@ -50,8 +52,8 @@ USUARIO  →  ANGULAR  →  API REST (SPRING BOOT)  →  JPA / HIBERNATE  →  M
 
 ## Seguridad
 
-Tras la versión de bootcamp, el proyecto se revisó y se auditó ayudando a solventar brechas 
-(detalle en [`SECURITY.md`](./SECURITY.md)):
+Tras la versión de bootcamp se hizo una revisión de seguridad y se corrigieron las
+brechas que aparecen en [`SECURITY.md`](./SECURITY.md):
 
 - **Inyección SQL** en registro y login → consultas parametrizadas.
 - **Secretos en claro** (contraseña de BD, secreto JWT) → variables de entorno.
@@ -135,6 +137,11 @@ demostración** listo para entrar:
 ├── docs/                    # Capturas
 └── SECURITY.md              # Auditoría de seguridad
 ```
+
+## Cómo se ha hecho
+
+La aplicación base es del bootcamp. La revisión de seguridad, los tests, la CI y la
+migración de versiones se hicieron con ayuda de IA.
 
 ---
 
