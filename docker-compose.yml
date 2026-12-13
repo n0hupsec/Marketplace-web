@@ -32,6 +32,7 @@ services:
       DB_USER: root
       DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: app
+      DB_ALLOW_PUBLIC_KEY_RETRIEVAL: "true"
       JWT_SECRET: ${JWT_SECRET}
       JWT_EXPIRES_SECONDS: 3600
       COOKIE_SECURE: "false"
