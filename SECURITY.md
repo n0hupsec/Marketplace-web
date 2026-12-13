@@ -113,6 +113,4 @@ HTTP en lugar de SSH.
 
 ## Pendiente / mejoras futuras
 
-Fuera del alcance de esta pasada, pero recomendable: rotación del secreto JWT,
-cabeceras de seguridad (helmet), validación de esquema de entrada (p. ej.
-express-validator o Joi) y servir todo tras HTTPS con un proxy inverso.
+Rotación del secreto JWT, cabeceras de seguridad (helmet), validación de esquema de entrada (p. ej.express-validator o Joi) y servir todo tras HTTPS con un proxy inverso.
